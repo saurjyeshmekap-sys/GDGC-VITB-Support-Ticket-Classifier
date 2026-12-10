@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img" aria-label="Student Support Ticket Classifier">
+  <defs>
+    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1f2a37" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#4285f4" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#4285f4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t" x1="0" x2="1">
+      <stop offset="0" stop-color="#e6edf3"/>
+      <stop offset="1" stop-color="#8ab4f8"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title{font:700 34px 'Segoe UI',Helvetica,Arial,sans-serif;fill:url(#t);animation:fade 1.2s ease-out both}
+    .tag{font:500 15px 'SFMono-Regular',Consolas,monospace;fill:#9fb0c0;animation:fade 1.2s .4s ease-out both}
+    .chip{font:600 12px 'SFMono-Regular',Consolas,monospace;fill:#8ab4f8}
+    .glow{animation:pulse 4s ease-in-out infinite;transform-origin:690px 100px}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+  </style>
+  <rect x="1" y="1" width="798" height="198" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <rect x="1" y="1" width="798" height="198" rx="14" fill="url(#g)"/>
+  <circle class="glow" cx="690" cy="100" r="140" fill="url(#glow)"/>
+  <g stroke-width="2.5" fill="none" stroke-linecap="round">
+    <circle cx="690" cy="100" r="9" fill="#4285f4" stroke="none"/>
+    <path d="M690 100L650 60" stroke="#ea4335"/><circle cx="650" cy="60" r="6" fill="#ea4335" stroke="none"/>
+    <path d="M690 100L730 60" stroke="#fbbc04"/><circle cx="730" cy="60" r="6" fill="#fbbc04" stroke="none"/>
+    <path d="M690 100L650 140" stroke="#34a853"/><circle cx="650" cy="140" r="6" fill="#34a853" stroke="none"/>
+    <path d="M690 100L730 140" stroke="#8ab4f8"/><circle cx="730" cy="140" r="6" fill="#8ab4f8" stroke="none"/>
+  </g>
+  <text x="40" y="90" class="title">Student Support Ticket Classifier</text>
+  <text x="40" y="124" class="tag">Route every request to the right department.</text>
+  <text x="40" y="164" class="chip">TF-IDF + LOGREG  ·  FASTAPI  ·  CONFIDENCE GATE  ·  CPU ONLY</text>
+</svg>
