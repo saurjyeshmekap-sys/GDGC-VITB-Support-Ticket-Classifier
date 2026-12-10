@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 24" width="800" height="24" role="img" aria-label="divider">
+  <defs>
+    <linearGradient id="d" x1="0" x2="1">
+      <stop offset="0" stop-color="#4285f4" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#ea4335"/>
+      <stop offset=".6" stop-color="#fbbc04"/>
+      <stop offset=".85" stop-color="#34a853"/>
+      <stop offset="1" stop-color="#34a853" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .w{fill:none;stroke:url(#d);stroke-width:2;stroke-linecap:round;stroke-dasharray:60 20;animation:m 3s linear infinite}
+    @keyframes m{to{stroke-dashoffset:-80}}
+  </style>
+  <path class="w" d="M0 12 Q50 0 100 12 T200 12 T300 12 T400 12 T500 12 T600 12 T700 12 T800 12"/>
+</svg>

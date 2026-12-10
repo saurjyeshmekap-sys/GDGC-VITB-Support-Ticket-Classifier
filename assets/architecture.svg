@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 330" width="840" height="330" role="img" aria-label="Training and serving pipelines">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#161b22;stroke:#30363d;stroke-width:1.5}
+    .hot{fill:#0f1f3a;stroke:#4285f4;stroke-width:1.5}
+    .warn{fill:#2a2108;stroke:#fbbc04;stroke-width:1.5}
+    .h{font:600 12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#e6edf3;text-anchor:middle}
+    .s{font:11px 'SFMono-Regular',Consolas,monospace;fill:#9fb0c0;text-anchor:middle}
+    .lb{font:700 12px 'Segoe UI',Helvetica,Arial,sans-serif;fill:#8ab4f8;letter-spacing:1px}
+    .ln{stroke:#8b949e;stroke-width:1.5;fill:none;stroke-dasharray:6 5;animation:flow 1.2s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-11}}
+  </style>
+  <text x="20" y="28" class="lb">TRAINING PIPELINE (run once)</text>
+  <rect x="20" y="40" width="118" height="56" rx="10" class="box"/><text x="79" y="64" class="h">generate_data</text><text x="79" y="82" class="s">600 tickets</text>
+  <rect x="158" y="40" width="118" height="56" rx="10" class="box"/><text x="217" y="64" class="h">clean_text()</text><text x="217" y="82" class="s">lowercase, strip</text>
+  <rect x="296" y="40" width="118" height="56" rx="10" class="box"/><text x="355" y="64" class="h">80/20 split</text><text x="355" y="82" class="s">seed 42</text>
+  <rect x="434" y="40" width="118" height="56" rx="10" class="box"/><text x="493" y="64" class="h">TF-IDF</text><text x="493" y="82" class="s">train-only fit</text>
+  <rect x="572" y="40" width="118" height="56" rx="10" class="box"/><text x="631" y="64" class="h">LogReg vs SVC</text><text x="631" y="82" class="s">5-fold CV winner</text>
+  <rect x="710" y="40" width="118" height="56" rx="10" class="hot"/><text x="769" y="64" class="h">joblib bundle</text><text x="769" y="82" class="s">pipeline + vocab</text>
+  <path class="ln" d="M138 68H158M276 68H296M414 68H434M552 68H572M690 68H710" marker-end="url(#a)"/>
+  <path class="ln" d="M769 96V150H493V208" marker-end="url(#a)"/>
+  <text x="640" y="144" class="s">loaded once</text>
+  <text x="20" y="196" class="lb">SERVING PIPELINE (per request)</text>
+  <rect x="20" y="208" width="118" height="56" rx="10" class="box"/><text x="79" y="232" class="h">Browser / JSON</text><text x="79" y="250" class="s">student text</text>
+  <rect x="158" y="208" width="118" height="56" rx="10" class="box"/><text x="217" y="232" class="h">FastAPI</text><text x="217" y="250" class="s">POST /predict</text>
+  <rect x="296" y="208" width="118" height="56" rx="10" class="box"/><text x="355" y="232" class="h">Pydantic</text><text x="355" y="250" class="s">TicketRequest</text>
+  <rect x="434" y="208" width="118" height="56" rx="10" class="box"/><text x="493" y="232" class="h">predict_proba()</text><text x="493" y="250" class="s">loaded model</text>
+  <rect x="572" y="208" width="118" height="56" rx="10" class="warn"/><text x="631" y="232" class="h">Confidence gate</text><text x="631" y="250" class="s">3 rules</text>
+  <rect x="710" y="208" width="118" height="56" rx="10" class="hot"/><text x="769" y="232" class="h">Response</text><text x="769" y="250" class="s">category + review</text>
+  <path class="ln" d="M138 236H158M276 236H296M414 236H434M552 236H572M690 236H710" marker-end="url(#a)"/>
+  <text x="420" y="304" class="s">gate fires if top1 &lt; 0.40 · margin &lt; 0.20 · empty / out-of-vocabulary</text>
+</svg>
